@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mucha Suerte Dinda</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: black;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Texto grande en el centro */
+        .main-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: pink;
+            font-size: 60px;
+            text-align: center;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        .heart {
+            color: #b347ff; /* morado */
+        }
+
+        /* Estilo para los textos que caen */
+        .falling {
+            position: absolute;
+            top: -20px;
+            color: #b347ff;
+            font-size: 15px;
+            opacity: 0.7;
+            user-select: none;
+            animation: fall linear infinite;
+        }
+
+        /* Animación de caída más rápida */
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Texto principal -->
+    <div class="main-text">
+        Mucha Suerte Dinda <span class="heart">💜</span>
+    </div>
+
+<script>
+    function createFallingText() {
+        const text = document.createElement("div");
+        text.classList.add("falling");
+        text.textContent = "Mucha Suerte Dinda";
+
+        // Posición horizontal aleatoria
+        text.style.left = Math.random() * 100 + "vw";
+
+        // Duración más rápida
+        text.style.animationDuration = (2 + Math.random() * 2) + "s";
+
+        document.body.appendChild(text);
+
+        // Eliminar después de caer
+        setTimeout(() => {
+            text.remove();
+        }, 4000);
+    }
+
+    // MUCHOS más elementos cayendo
+    setInterval(createFallingText, 80); 
+</script>
+
+</body>
+</html>
